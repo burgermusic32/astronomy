@@ -1,0 +1,90 @@
+{
+	"namespace": "hud",
+	"item_name_text_root": {
+		"type": "panel",
+		"size": [ "100%cm", "100%cm" ],
+		"$show_interact_padding|default": false,
+		"$show_survival_padding|default": false,
+		"$localize|default": true,
+		"$text_color|default": "$tool_tip_text",
+		"$text_binding|default": "#item_text",
+		"anchor_from": "bottom_middle",
+		"anchor_to": "bottom_middle",
+		"$wait_duration|default": 1,
+		"$destroy_id|default": "item_name_text",
+		"$item_name_clip_size|default": [ 200, 11 ],
+		"controls": [
+			{
+				"item_text_aligner": {
+					"type": "stack_panel",
+					"size": [ "100%cm", "100%c" ],
+					"controls": [
+						{
+							"item_text_control": {
+								"type": "panel",
+								"size": [ "100%cm", "100%cm" ],
+								"controls": [
+									{
+										"item_text_clip": {
+											"type": "panel",
+											"size": "$item_name_clip_size",
+											"clips_children": true,
+											"controls": [
+												{
+													"item_text_label": {
+														"type": "label",
+														"max_size": [ 200, "default" ],
+														"anchor_from": "top_middle",
+														"anchor_to": "top_middle",
+														"text_alignment": "center",
+														"layer": 31,
+														"color": "$text_color",
+														"text": "#text",
+														"localize": "$localize",
+														"alpha": "@hud.anim_item_name_text_alpha_in",
+														"shadow": true,
+														"bindings": [
+															{
+																"binding_name": "$text_binding",
+																"binding_name_override": "#text"
+															}
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"interact_padding@common.empty_panel": {
+								"visible": "$show_interact_padding",
+								"size": [ "100%sm", 18 ],
+								"bindings": [
+									{
+										"binding_name": "#interact_visible",
+										"binding_name_override": "#visible",
+										"binding_condition": "always"
+									}
+								]
+							}
+						},
+						{
+							"survival_buffer@common.empty_panel": {
+								"visible": "$show_survival_padding",
+								"size": [ "100%sm", 17 ],
+								"bindings": [
+									{
+										"binding_name": "#show_survival_ui",
+										"binding_name_override": "#visible"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		]
+	}
+}

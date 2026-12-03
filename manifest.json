@@ -1,0 +1,17 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Slightly Better Bedrock",
+		"description": "Upgrades, People, Upgrades - Phineas T. Ratchet",
+		"uuid": "3e7a1c92-5b44-4f08-a6d1-82c9e7350b17",
+		"version": [ 1, 0, 0 ],
+		"min_engine_version": [ 1, 21, 0 ]
+	},
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "a9d63f41-28c7-4b5e-91fa-6e302d87c4ab",
+			"version": [ 1, 0, 0 ]
+		}
+	]
+}

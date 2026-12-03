@@ -1,0 +1,57 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.xeirh.sky": {
+			"initial_state": "idle",
+			"states": {
+				"idle": {
+					"transitions": [
+						{
+							"night": "variable.is_paperdoll ? 0.0 : ( ( ( q.time_of_day > 0.78 || q.time_of_day < 0.22 ) && q.entity_biome_has_any_tags( 'overworld' ) ) && !( q.is_in_water_or_rain && !q.is_in_water ) )"
+						}
+					]
+				},
+				"night": {
+					"animations": [
+						"xeirh_shooting_stars_anim",
+						"xeirh_meteor_shower_anim"
+					],
+					"transitions": [
+						{
+							"idle": "variable.is_paperdoll ? 1.0 : !( ( q.time_of_day > 0.78 || q.time_of_day < 0.22 ) && q.entity_biome_has_any_tags( 'overworld' ) )"
+						},
+						{
+							"rain_hold_a": "( q.is_in_water_or_rain && !q.is_in_water )"
+						}
+					]
+				},
+				"rain_hold_a": {
+					"transitions": [
+						{
+							"idle": "variable.is_paperdoll ? 1.0 : !( ( q.time_of_day > 0.78 || q.time_of_day < 0.22 ) && q.entity_biome_has_any_tags( 'overworld' ) )"
+						},
+						{
+							"rain_hold_b": "( q.is_in_water_or_rain && !q.is_in_water )"
+						},
+						{
+							"night": "q.state_time > 16"
+						}
+					]
+				},
+				"rain_hold_b": {
+					"transitions": [
+						{
+							"idle": "variable.is_paperdoll ? 1.0 : !( ( q.time_of_day > 0.78 || q.time_of_day < 0.22 ) && q.entity_biome_has_any_tags( 'overworld' ) )"
+						},
+						{
+							"rain_hold_a": "( q.is_in_water_or_rain && !q.is_in_water )"
+						},
+						{
+							"night": "q.state_time > 16"
+						}
+					]
+				}
+			}
+		}
+	}
+}

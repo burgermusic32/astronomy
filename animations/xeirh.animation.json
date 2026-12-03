@@ -1,0 +1,35 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.xeirh.shooting_stars": {
+			"loop": true,
+			"animation_length": 45,
+			"particle_effects": {
+				"3.0": {
+					"effect": "xeirh_shooting_star"
+				},
+				"11.0": {
+					"effect": "xeirh_shooting_star"
+				},
+				"19.5": {
+					"effect": "xeirh_shooting_star"
+				},
+				"27.0": {
+					"effect": "xeirh_shooting_star"
+				},
+				"38.0": {
+					"effect": "xeirh_shooting_star"
+				}
+			}
+		},
+		"animation.xeirh.meteor_shower": {
+			"loop": true,
+			"animation_length": 240,
+			"particle_effects": {
+				"120.0": {
+					"effect": "xeirh_meteor_shower"
+				}
+			}
+		}
+	}
+}
